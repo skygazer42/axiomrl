@@ -99,7 +99,7 @@ class DrQ:
 
         with torch.no_grad():
             augmented_next_obs = _random_crop(next_obs, pad=self.augmentation_pad)
-            next_policy = self.target_model.sample_actions(augmented_next_obs)
+            next_policy = self.model.sample_actions(augmented_next_obs)
             target_q1, target_q2 = self.target_model.q_values(augmented_next_obs, next_policy.actions)
             target_q_values = rewards + self.gamma * (1.0 - dones) * (
                 torch.minimum(target_q1, target_q2) - self.alpha * next_policy.logprobs
@@ -151,7 +151,7 @@ class DrQ:
         return UpdateResult(metrics=metrics, num_gradient_steps=1)
 
     def soft_update_targets(self) -> None:
-        for target_param, param in zip(self.target_model.parameters(), self.model.parameters()):
+        for target_param, param in zip(self.target_model.critic_parameters(), self.model.critic_parameters()):
             target_param.data.mul_(1.0 - self.tau).add_(self.tau * param.data)
 
     def state_dict(self) -> dict[str, Any]:

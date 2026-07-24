@@ -64,8 +64,7 @@ def test_readme_documents_stable_core_and_version_policy() -> None:
     assert "axiomrl.experimental" in readme_text
     assert "Semantic Versioning" in readme_text
     assert "deprecated" in readme_text.lower()
-    assert "docs/assets/logo.svg" in readme_text
-    assert "docs/assets/logo-dark.svg" in readme_text
+    assert "docs/assets/axiomrl-banner.png" in readme_text
     assert "pip install axiomrl" in readme_text
     assert 'pip install -e ".[dev]"' in readme_text
     assert 'pip install -e ".[experimental]"' not in readme_text

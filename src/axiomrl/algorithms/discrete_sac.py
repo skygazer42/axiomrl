@@ -76,7 +76,7 @@ class DiscreteSAC:
         current_q2 = current_q2_all.gather(dim=-1, index=actions.unsqueeze(-1)).squeeze(-1)
 
         with torch.no_grad():
-            next_action_probs, next_log_action_probs = self.target_model.policy(next_obs)
+            next_action_probs, next_log_action_probs = self.model.policy(next_obs)
             target_q1_all, target_q2_all = self.target_model.q_values(next_obs)
             target_state_values = (
                 next_action_probs * (torch.minimum(target_q1_all, target_q2_all) - self.alpha * next_log_action_probs)
@@ -117,7 +117,7 @@ class DiscreteSAC:
         return UpdateResult(metrics=metrics, num_gradient_steps=1)
 
     def soft_update_targets(self) -> None:
-        for target_param, param in zip(self.target_model.parameters(), self.model.parameters()):
+        for target_param, param in zip(self.target_model.critic_parameters(), self.model.critic_parameters()):
             target_param.data.mul_(1.0 - self.tau).add_(self.tau * param.data)
 
     def state_dict(self) -> dict[str, Any]:

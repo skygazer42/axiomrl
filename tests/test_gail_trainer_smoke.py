@@ -2,9 +2,10 @@ from pathlib import Path
 
 import gymnasium as gym
 import numpy as np
+import pytest
 
 from axiomrl.experiment.config import TrainConfig
-from axiomrl.runtime.gail_trainer import train_gail
+from axiomrl.runtime.gail_trainer import _build_expert_dataset, train_gail
 
 
 class TinyRenderDiscreteEnv(gym.Env):
@@ -49,6 +50,19 @@ def _register_tiny_render_env() -> str:
     except gym.error.Error:
         gym.register(id=env_id, entry_point="tests.support.envs:TinyRenderDiscreteEnv")
     return env_id
+
+
+def test_gail_requires_an_explicit_expert_dataset_kind(tmp_path: Path) -> None:
+    config = TrainConfig(
+        algo="gail",
+        env_id="CartPole-v1",
+        seed=0,
+        total_timesteps=1,
+        output_dir=tmp_path,
+    )
+
+    with pytest.raises(ValueError, match="requires expert_dataset_kind"):
+        _build_expert_dataset(config)
 
 
 def test_train_gail_writes_checkpoint_and_metrics(tmp_path: Path) -> None:

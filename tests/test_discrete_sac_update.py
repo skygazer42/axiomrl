@@ -26,7 +26,7 @@ def test_discrete_sac_loss_returns_named_metrics() -> None:
     }
 
 
-def test_discrete_sac_update_returns_update_result() -> None:
+def test_discrete_sac_update_uses_online_policy_and_only_updates_target_critics(monkeypatch) -> None:
     torch.manual_seed(31)
 
     model = MLPDiscreteSACModel(obs_dim=4, action_dim=2, hidden_sizes=(32, 32))
@@ -46,6 +46,22 @@ def test_discrete_sac_update_returns_update_result() -> None:
         "dones": torch.zeros(16, dtype=torch.float32),
     }
 
+    target_actor_before = [parameter.detach().clone() for parameter in algorithm.target_model.actor_parameters()]
+    target_critic_before = [parameter.detach().clone() for parameter in algorithm.target_model.critic_parameters()]
+    policy = algorithm.model.policy
+    online_policy_calls = 0
+
+    def tracked_policy(obs):
+        nonlocal online_policy_calls
+        online_policy_calls += 1
+        return policy(obs)
+
+    def reject_target_policy(*args, **kwargs):
+        raise AssertionError("Discrete SAC targets must use the online policy")
+
+    monkeypatch.setattr(algorithm.model, "policy", tracked_policy)
+    monkeypatch.setattr(algorithm.target_model, "policy", reject_target_policy)
+
     result = algorithm.update(batch, global_step=16)
 
     assert result.num_gradient_steps == 1
@@ -55,3 +71,12 @@ def test_discrete_sac_update_returns_update_result() -> None:
         "target_q_mean",
         "entropy",
     }
+    assert online_policy_calls == 2
+    assert all(
+        torch.equal(before, after)
+        for before, after in zip(target_actor_before, algorithm.target_model.actor_parameters())
+    )
+    assert any(
+        not torch.equal(before, after)
+        for before, after in zip(target_critic_before, algorithm.target_model.critic_parameters())
+    )

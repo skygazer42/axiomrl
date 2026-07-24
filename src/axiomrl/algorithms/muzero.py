@@ -56,11 +56,13 @@ def _puct_score(
     *,
     pb_c_base: float,
     pb_c_init: float,
+    discount: float,
 ) -> float:
     pb_c = math.log((parent.visit_count + pb_c_base + 1.0) / pb_c_base) + pb_c_init
     pb_c *= math.sqrt(parent.visit_count) / (child.visit_count + 1.0)
     prior_score = pb_c * child.prior
-    return child.value() + prior_score
+    value_score = child.reward + float(discount) * child.value()
+    return value_score + prior_score
 
 
 def _expand_node(
@@ -123,6 +125,7 @@ def run_muzero_mcts(
                     item[1],
                     pb_c_base=mcts.pb_c_base,
                     pb_c_init=mcts.pb_c_init,
+                    discount=gamma,
                 ),
             )[0]
             action_path.append(best_action)

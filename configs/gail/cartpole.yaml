@@ -20,7 +20,7 @@ algo_kwargs:
   discriminator_learning_rate: 0.0003
   discriminator_updates: 8
   discriminator_batch_size: 256
+  # Self-contained smoke data only; use npz/minari expert demonstrations for real GAIL.
   expert_dataset_kind: random
   expert_dataset_size: 10000
   expert_dataset_seed: 17
-

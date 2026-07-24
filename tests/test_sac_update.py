@@ -31,7 +31,7 @@ def test_sac_loss_returns_named_metrics() -> None:
     assert set(metrics) >= {"critic_loss", "actor_loss", "target_q_mean", "entropy_term"}
 
 
-def test_sac_update_returns_update_result() -> None:
+def test_sac_update_uses_online_actor_and_only_updates_target_critics(monkeypatch) -> None:
     torch.manual_seed(19)
 
     model = MLPSACModel(obs_dim=3, action_dim=1, hidden_sizes=(32, 32))
@@ -51,7 +51,32 @@ def test_sac_update_returns_update_result() -> None:
         "dones": torch.zeros(8, dtype=torch.float32),
     }
 
+    target_actor_before = [parameter.detach().clone() for parameter in algorithm.target_model.actor_parameters()]
+    target_critic_before = [parameter.detach().clone() for parameter in algorithm.target_model.critic_parameters()]
+    sample_actions = algorithm.model.sample_actions
+    online_actor_calls = 0
+
+    def tracked_sample_actions(obs, *, deterministic=False):
+        nonlocal online_actor_calls
+        online_actor_calls += 1
+        return sample_actions(obs, deterministic=deterministic)
+
+    def reject_target_actor(*args, **kwargs):
+        raise AssertionError("SAC targets must use the online actor")
+
+    monkeypatch.setattr(algorithm.model, "sample_actions", tracked_sample_actions)
+    monkeypatch.setattr(algorithm.target_model, "sample_actions", reject_target_actor)
+
     result = algorithm.update(batch, global_step=8)
 
     assert result.num_gradient_steps == 1
     assert set(result.metrics) >= {"critic_loss", "actor_loss", "target_q_mean", "entropy_term"}
+    assert online_actor_calls == 2
+    assert all(
+        torch.equal(before, after)
+        for before, after in zip(target_actor_before, algorithm.target_model.actor_parameters())
+    )
+    assert any(
+        not torch.equal(before, after)
+        for before, after in zip(target_critic_before, algorithm.target_model.critic_parameters())
+    )

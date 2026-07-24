@@ -1,13 +1,10 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo.svg" alt="AxiomRL" width="560">
-  </picture>
+  <img src="docs/assets/axiomrl-banner.png" alt="AxiomRL" width="840">
 </p>
 
 <p align="center">
-  <em>A modular reinforcement learning library for research and production.</em><br>
-  <strong>80+ algorithms</strong> · <strong>unified API</strong> · <strong>CLI-first workflow</strong> · <strong>Core / Contrib / Zoo</strong>
+  <em>A modular reinforcement learning library with stable APIs and a broad experimental surface.</em><br>
+  <strong>86 registered variants</strong> · <strong>unified API</strong> · <strong>CLI-first workflow</strong> · <strong>Core / Experimental / Contrib / Zoo</strong>
 </p>
 
 <p align="center">
@@ -23,6 +20,7 @@
   <a href="#-quick-start"><b>Quick Start</b></a> ·
   <a href="#-installation"><b>Installation</b></a> ·
   <a href="#-algorithms"><b>Algorithms</b></a> ·
+  <a href="#-validation-scope"><b>Validation</b></a> ·
   <a href="#-architecture"><b>Architecture</b></a> ·
   <a href="#-documentation"><b>Docs</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
@@ -37,8 +35,8 @@
 <tr>
 <td width="50%" valign="top">
 <img src="docs/assets/icons/algorithms.svg" width="22" align="left" style="margin-right:8px"/>
-<b>&nbsp;80+ Algorithms</b><br>
-<sub>On-policy, off-policy, value-based, offline, model-based, world models, goal-conditioned — all in one package.</sub>
+<b>&nbsp;86 Registered Variants</b><br>
+<sub>Train / eval / predict entries across six families. Registry coverage is not a blanket paper-reproduction claim.</sub>
 </td>
 <td width="50%" valign="top">
 <img src="docs/assets/icons/unified-api.svg" width="22" align="left" style="margin-right:8px"/>
@@ -55,14 +53,14 @@
 <td valign="top">
 <img src="docs/assets/icons/modular.svg" width="22" align="left" style="margin-right:8px"/>
 <b>&nbsp;Modular Layers</b><br>
-<sub>Stable <b>Core</b>, experimental <b>Contrib</b>, curated <b>Zoo</b> — pick the surface that matches your risk tolerance.</sub>
+<sub>Semver-stable <b>Core</b>, fast-moving <b>Experimental</b>, community <b>Contrib</b>, curated <b>Zoo</b>.</sub>
 </td>
 </tr>
 <tr>
 <td valign="top">
 <img src="docs/assets/icons/reproducible.svg" width="22" align="left" style="margin-right:8px"/>
 <b>&nbsp;Reproducible</b><br>
-<sub>Deterministic seeding, checkpoint resume, multi-seed sweeps, semver-governed core.</sub>
+<sub>Seeded runs, checkpoint resume, multi-seed sweeps, and structured run metadata.</sub>
 </td>
 <td valign="top">
 <img src="docs/assets/icons/tensorboard.svg" width="22" align="left" style="margin-right:8px"/>
@@ -142,7 +140,7 @@ pip install -e ".[dev]"              # Development install (from source)
 
 ## 🧠 Stable Core API
 
-AxiomRL keeps a small semver-governed surface for application engineers while still exposing a broader research playground.
+AxiomRL keeps a small semver-governed surface while exposing a broader research playground. **Core means API stability, not certification that canonical paper scores have been reproduced.**
 
 - Import stable algorithms and `TrainConfig` from **`axiomrl.core`** for production-facing workflows.
 - Use **`axiomrl.experimental`** when you want access to faster-moving research APIs.
@@ -156,23 +154,36 @@ from axiomrl.experimental import DrQ
 
 ## 🏗 Architecture
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
-    <img src="docs/assets/architecture.svg" alt="AxiomRL three-layer architecture" width="820">
-  </picture>
-</p>
-
 | Layer | Purpose | Examples |
 |-------|---------|----------|
-| **Core** | Stable train / eval / resume for mainstream algorithms | PPO, DQN, SAC, TD3, IQL, CQL, BC |
-| **Contrib** | Experimental extensions with additional dependencies | RecurrentPPO (LSTM), GAIL |
+| **Core** | Semver-stable train / eval / resume API | PPO, DQN, SAC, TD3, IQL, CQL, BC |
+| **Experimental** | Research implementations, including compact / lite variants | DreamerV3, MuZero, Agent57, TQC |
+| **Contrib** | Extensions outside the stable core contract | RecurrentPPO (LSTM) |
 | **Zoo** | Named presets, benchmark manifests, launch recipes | Atari DQN/PPO, MuJoCo SAC presets |
 
 ```python
-from axiomrl import PPO, DQN, SAC, IQL, HER, TrainConfig   # Core
-from axiomrl.contrib import RecurrentPPO                    # Contrib
+from axiomrl.core import PPO, DQN, SAC, IQL, TrainConfig  # Stable API
+from axiomrl.experimental import HER                     # Experimental API
+from axiomrl.contrib import RecurrentPPO                  # Contrib API
 ```
+
+## 🔎 Validation Scope
+
+**Current status:** software behavior is broadly tested; paper-faithful reproduction is not yet certified across the catalog.
+
+| Check | Status | What it proves |
+|---|---|---|
+| Registry contract | Available | 86 names resolve to train / eval / predict workflows |
+| Unit and update tests | Broad coverage | Core losses, tensor contracts, and parameter updates execute as expected |
+| Smoke and workflow tests | Broad coverage | Small train / eval / resume / checkpoint paths run end to end |
+| Static paper-fidelity audit | Available | All 86 registered names are classified with code evidence in the [full audit](docs/plans/2026-07-24-algorithm-paper-fidelity-audit.md); none is result-certified yet |
+| Canonical benchmarks | Pending | Paper protocols, multi-seed statistics, and reported scores have not been systematically reproduced |
+
+Algorithm names therefore identify **repository training variants**, not author-code equivalence or reproduced paper results. The static review classified 33 as core-aligned, 27 as partial, 14 as Lite / paper-inspired, and 12 as non-canonical combinations. Known compact scopes include:
+
+- **Single-process system variants:** Ape-X DQN, IMPALA, APPO, D4PG, and R2D2 implement central learning mechanisms without the papers' full distributed actor-learner systems.
+- **Lite / paper-inspired variants:** Rainbow DQN, Agent57, SPR, Dreamer / DreamerV3, DIAMOND, Gumbel MuZero, EfficientZero, ScaleZero, PO-Dreamer, EADream, MoW, JOWA, TWISTED, and Horizon Imagination omit parts of their papers' full stacks.
+- **Classic algorithm paths:** PPO, DQN, SAC, TD3, IQL, CQL, and related methods implement their central update rules, but still require canonical benchmark reproduction before making paper-level performance claims.
 
 ## 🎬 Trained Agent Demo
 
@@ -186,7 +197,7 @@ from axiomrl.contrib import RecurrentPPO                    # Contrib
 
 ## 📚 Algorithms
 
-AxiomRL implements **80+ algorithms** across six categories. Click to expand any category.
+AxiomRL exposes **86 registered training variants** across six categories. This is a capability inventory, not a paper-reproduction certificate; see [Validation Scope](#-validation-scope). Click to expand any category.
 
 <details>
 <summary><b>🟦 On-Policy</b> — PPO · A2C · TRPO · PPG · GAIL · IMPALA · APPO · RecurrentPPO · ARS · OpenAI ES</summary>
@@ -198,8 +209,8 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 | TRPO | Policy gradient | Box, Discrete |
 | PPG | Policy gradient | Discrete |
 | GAIL | Imitation + PG | Box, Discrete |
-| IMPALA | Distributed AC | Discrete |
-| APPO | Distributed AC | Discrete |
+| IMPALA | V-trace AC (local system variant) | Discrete |
+| APPO | V-trace + clipped PG (local system variant) | Discrete |
 | RecurrentPPO | Recurrent PG (contrib) | Box, Discrete |
 | ARS | Evolutionary | Box |
 | OpenAI ES | Evolutionary | Box |
@@ -217,9 +228,8 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 | CrossQ | Low-tuning AC | Box |
 | REDQ | Ensemble AC | Box |
 | TQC | Quantile AC | Box |
-| D4PG | Distributed AC | Box |
+| D4PG | Distributional DPG (local system variant) | Box |
 | NAF | Q-learning | Box |
-| Discrete SAC | Actor-Critic | Discrete |
 | DrQ | Pixel-based (SAC) | Box |
 | CURL | Pixel-based (contrastive) | Box |
 | DrQ-v2 | Pixel-based (TD3) | Box |
@@ -231,6 +241,7 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
+| Discrete SAC | Actor-Critic | Discrete-action SAC |
 | DQN | Value-based | Classic |
 | Double DQN | Value-based | Reduced overestimation |
 | Dueling DQN | Value-based | Advantage decomposition |
@@ -241,11 +252,11 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 | QR-DQN | Distributional | Quantile regression |
 | IQN | Distributional | Implicit quantiles |
 | FQF | Distributional | Fully quantile function |
-| Rainbow DQN | Combined | Multi-enhancement combo |
+| Rainbow DQN | Combined | Compact: no C51 distributional head |
 | DRQN | Recurrent | LSTM Q-network |
-| R2D2 | Recurrent | Replay with recurrence |
-| Agent57 | Recurrent | Adaptive exploration |
-| SPR | Self-predictive | Representation learning |
+| R2D2 | Recurrent | Local recurrent prioritized replay |
+| Agent57-lite | Recurrent | R2D2 + RND; no NGU / meta-controller |
+| SPR-lite | Self-predictive | One-step latent prediction |
 | *and more…* | | Boltzmann · Mellowmax · Munchausen · CQL-DQN · Hysteretic … |
 
 </details>
@@ -274,7 +285,7 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 </details>
 
 <details>
-<summary><b>🟩 Model-Based & World Models</b> — PETS · MOPO · MBPO · Decision Transformer · Dreamer · DreamerV3 · Diamond · MuZero · EfficientZero …</summary>
+<summary><b>🟩 Model-Based & World Models</b> — PETS · MOPO · MBPO · Decision Transformer · Dreamer-style · MuZero-family …</summary>
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
@@ -282,13 +293,13 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 | MOPO | Model-based offline | Pessimistic reward |
 | MBPO | Model-based online | Dyna-style rollouts |
 | Decision Transformer | Sequence model | Offline sequence decision |
-| Dreamer | World model | Latent imagination |
-| DreamerV3 | World model | Symlog + discrete latent |
-| Diamond | World model | Diffusion world model |
-| MuZero | Planning | Learned model + tree search |
-| Gumbel MuZero | Planning | Policy improvement with Gumbel |
-| EfficientZero | Planning | Sample-efficient MuZero |
-| ScaleZero | Planning | Scalable MuZero |
+| Dreamer-lite | World model | Deterministic latent imagination; no full RSSM |
+| DreamerV3-lite | World model | Dreamer-lite + symlog / unimix; no full V3 stack |
+| DIAMOND-lite | World model | Denoising auxiliary loss; no diffusion rollout model |
+| MuZero | Planning | Compact learned model + MCTS; benchmark-unverified |
+| Gumbel MuZero-lite | Planning | Root Gumbel selection; no sequential halving |
+| EfficientZero-lite | Planning | Latent consistency; no full reanalysis / value-prefix stack |
+| ScaleZero-lite | Planning | MoE MuZero; no full scaling stack |
 
 </details>
 
@@ -298,11 +309,11 @@ AxiomRL implements **80+ algorithms** across six categories. Click to expand any
 | Algorithm | Type | Notes |
 |-----------|------|-------|
 | HER | Goal-conditioned | Hindsight experience replay |
-| PODreamer | World model | Partially observable Dreamer |
-| EADream | World model | Energy-aware Dreamer |
-| MoW | World model | Mixture of World models |
-| JOWA | World model | Joint World-Action model |
-| HorizonImagination | World model | Horizon-aware imagination |
+| PO-Dreamer-lite | World model | Memory-guided Dreamer variant |
+| EADream-lite | World model | Event-aware Dreamer variant |
+| MoW-lite | World model | Mixture-of-experts Dreamer variant |
+| JOWA-lite | World model | Pixel DQN + world-model regularization |
+| Horizon Imagination-lite | World model | Horizon-weighted DIAMOND-lite variant |
 
 </details>
 
@@ -448,6 +459,7 @@ axiomrl/
 | Offline RL | [`docs/guide/offline-rl.md`](docs/guide/offline-rl.md) |
 | Pixel observations | [`docs/guide/pixel-observations.md`](docs/guide/pixel-observations.md) |
 | Zoo benchmarks | [`docs/guide/zoo-benchmarks.md`](docs/guide/zoo-benchmarks.md) |
+| Algorithm / paper fidelity audit | [`docs/plans/2026-07-24-algorithm-paper-fidelity-audit.md`](docs/plans/2026-07-24-algorithm-paper-fidelity-audit.md) |
 | Compatibility & semver policy | [`docs/compatibility.md`](docs/compatibility.md) |
 | Run artifacts | [`docs/run-artifacts.md`](docs/run-artifacts.md) |
 | FAQ | [`docs/faq.md`](docs/faq.md) |
@@ -469,14 +481,15 @@ make test-integration          # integration tests
 
 - [x] Core algorithms (PPO, DQN, SAC, TD3, …)
 - [x] Offline RL stack (IQL, CQL, BC, BCQ, …)
-- [x] Value-based expansion (Rainbow, C51, IQN, …)
+- [x] Value-based expansion (compact Rainbow, C51, IQN, …)
 - [x] Pixel-based control (DrQ, CURL, DrQ-v2)
 - [x] Goal-conditioned (HER)
 - [x] Model-based (PETS, MOPO, MBPO)
-- [x] World Models (Dreamer, MuZero families)
+- [x] World-model experiment paths (Dreamer / MuZero families)
 - [ ] Wider offline data mixing
 - [ ] Training budget controls
-- [ ] Benchmark validation
+- [x] Catalog-wide static paper-fidelity audit
+- [ ] Canonical multi-seed benchmark reproduction
 - [ ] Distributed training
 - [ ] Multi-agent RL
 - [ ] Pre-trained model hub

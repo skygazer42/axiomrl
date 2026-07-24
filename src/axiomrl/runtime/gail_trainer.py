@@ -1,3 +1,4 @@
+import warnings
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -157,9 +158,19 @@ def _collect_random_expert_dataset(config: TrainConfig, *, dataset_size: int, se
 
 
 def _build_expert_dataset(config: TrainConfig) -> TransitionDataset:
-    kind = str(config.algo_kwargs.get("expert_dataset_kind", "random")).lower()
+    configured_kind = config.algo_kwargs.get("expert_dataset_kind")
+    if configured_kind is None:
+        raise ValueError(
+            "GAIL requires expert_dataset_kind='npz' or 'minari'; set it to 'random' explicitly only for smoke tests"
+        )
+    kind = str(configured_kind).lower()
 
     if kind == "random":
+        warnings.warn(
+            "expert_dataset_kind='random' creates synthetic smoke-test data, not expert demonstrations",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         dataset_size = int(config.algo_kwargs.get("expert_dataset_size", 10000))
         dataset_seed = int(config.algo_kwargs.get("expert_dataset_seed", config.seed))
         return _collect_random_expert_dataset(config, dataset_size=dataset_size, seed=dataset_seed)

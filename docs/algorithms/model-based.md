@@ -621,7 +621,7 @@ model.train(total_timesteps=200_000_000)
 
 使用 Gumbel 技巧替代传统的 PUCT 搜索，在 MCTS 中实现更高效的策略改进，尤其在低模拟次数下表现更优。
 
-> Danihelka et al., "Policy improvement by planning with Gumbel", 2021. [arXiv:2104.06303](https://arxiv.org/abs/2104.06303)
+> Danihelka et al., "Policy Improvement by Planning with Gumbel", 2022. [OpenReview](https://openreview.net/forum?id=bERaNdoegnO)
 
 **稳定性：** <span class="badge badge-experimental">Experimental</span> &nbsp; **动作空间：** Discrete
 

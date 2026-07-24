@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
             "discriminator_learning_rate": 3e-4,
             "discriminator_updates": 4,
             "discriminator_batch_size": 64,
+            # Self-contained smoke data only; use npz/minari expert demonstrations for real GAIL.
             "expert_dataset_kind": "random",
             "expert_dataset_size": 512,
             "expert_dataset_seed": 17,

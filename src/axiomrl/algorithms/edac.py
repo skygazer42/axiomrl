@@ -133,7 +133,7 @@ class EDAC:
         current_q_values = self.model.q_values(obs, actions)
 
         with torch.no_grad():
-            next_policy = self.target_model.sample_actions(next_obs)
+            next_policy = self.model.sample_actions(next_obs)
             target_q_ensemble = self.target_model.q_values(next_obs, next_policy.actions)
             min_target_q = target_q_ensemble.min(dim=1).values
             target_q_values = rewards + self.gamma * (1.0 - dones) * (min_target_q - self.alpha * next_policy.logprobs)
@@ -194,7 +194,7 @@ class EDAC:
         return UpdateResult(metrics=metrics, num_gradient_steps=1)
 
     def soft_update_targets(self) -> None:
-        for target_param, param in zip(self.target_model.parameters(), self.model.parameters()):
+        for target_param, param in zip(self.target_model.critic_parameters(), self.model.critic_parameters()):
             target_param.data.mul_(1.0 - self.tau).add_(self.tau * param.data)
 
     def state_dict(self) -> dict[str, Any]:
