@@ -36,7 +36,7 @@ def test_readme_describes_core_contrib_and_zoo_workflows() -> None:
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 
     assert 'alt="AxiomRL"' in readme_text
-    assert "Core / Contrib / Zoo" in readme_text
+    assert "Core / Experimental / Contrib / Zoo" in readme_text
     assert "Stable Core API" in readme_text
     assert "Semantic Versioning" in readme_text
     assert "axiomrl train --config configs/ppo/cartpole.yaml" in readme_text
