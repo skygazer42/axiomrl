@@ -17,19 +17,19 @@
 </p>
 
 <p align="center">
-  <a href="#-quick-start"><b>Quick Start</b></a> ·
-  <a href="#-installation"><b>Installation</b></a> ·
-  <a href="#-algorithms"><b>Algorithms</b></a> ·
-  <a href="#-validation-scope"><b>Validation</b></a> ·
-  <a href="#-architecture"><b>Architecture</b></a> ·
-  <a href="#-documentation"><b>Docs</b></a> ·
+  <a href="#quick-start"><b>Quick Start</b></a> ·
+  <a href="#installation"><b>Installation</b></a> ·
+  <a href="#algorithms"><b>Algorithms</b></a> ·
+  <a href="#validation-scope"><b>Validation</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#documentation"><b>Docs</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
-  <a href="#-citation"><b>Citation</b></a>
+  <a href="#citation"><b>Citation</b></a>
 </p>
 
 ---
 
-## ✨ Why AxiomRL
+## Why AxiomRL
 
 <table>
 <tr>
@@ -70,7 +70,7 @@
 </tr>
 </table>
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 pip install axiomrl
@@ -117,7 +117,7 @@ axiomrl train --config configs/ppo/cartpole.yaml --seeds 1,2,3
 </tr>
 </table>
 
-## 📦 Installation
+## Installation
 
 ```bash
 pip install axiomrl
@@ -138,7 +138,7 @@ pip install -e ".[dev]"              # Development install (from source)
 
 > **Requirements:** Python 3.10+ · PyTorch 2.0+ · Gymnasium · NumPy · PyYAML · TensorBoard
 
-## 🧠 Stable Core API
+## Stable Core API
 
 AxiomRL keeps a small semver-governed surface while exposing a broader research playground. **Core means API stability, not certification that canonical paper scores have been reproduced.**
 
@@ -152,7 +152,7 @@ from axiomrl.core import PPO, TrainConfig
 from axiomrl.experimental import DrQ
 ```
 
-## 🏗 Architecture
+## Architecture
 
 | Layer | Purpose | Examples |
 |-------|---------|----------|
@@ -167,7 +167,7 @@ from axiomrl.experimental import HER                     # Experimental API
 from axiomrl.contrib import RecurrentPPO                  # Contrib API
 ```
 
-## 🔎 Validation Scope
+## Validation Scope
 
 **Current status:** software behavior is broadly tested; paper-faithful reproduction is not yet certified across the catalog.
 
@@ -185,7 +185,7 @@ Algorithm names therefore identify **repository training variants**, not author-
 - **Lite / paper-inspired variants:** Rainbow DQN, Agent57, SPR, Dreamer / DreamerV3, DIAMOND, Gumbel MuZero, EfficientZero, ScaleZero, PO-Dreamer, EADream, MoW, JOWA, TWISTED, and Horizon Imagination omit parts of their papers' full stacks.
 - **Classic algorithm paths:** PPO, DQN, SAC, TD3, IQL, CQL, and related methods implement their central update rules, but still require canonical benchmark reproduction before making paper-level performance claims.
 
-## 🎬 Trained Agent Demo
+## Trained Agent Demo
 
 <p align="center">
   <img src="docs/assets/images/axiomrl-trained-agent-demo.gif" alt="AxiomRL trained agent demo" width="420">
@@ -195,12 +195,12 @@ Algorithm names therefore identify **repository training variants**, not author-
   <sub>Example GIF produced by training an agent with AxiomRL.</sub>
 </p>
 
-## 📚 Algorithms
+## Algorithms
 
-AxiomRL exposes **86 registered training variants** across six categories. This is a capability inventory, not a paper-reproduction certificate; see [Validation Scope](#-validation-scope). Click to expand any category.
+AxiomRL exposes **86 registered training variants** across six categories. This is a capability inventory, not a paper-reproduction certificate; see [Validation Scope](#validation-scope). Click to expand any category.
 
 <details>
-<summary><b>🟦 On-Policy</b> — PPO · A2C · TRPO · PPG · GAIL · IMPALA · APPO · RecurrentPPO · ARS · OpenAI ES</summary>
+<summary><b>On-Policy</b> — PPO · A2C · TRPO · PPG · GAIL · IMPALA · APPO · RecurrentPPO · ARS · OpenAI ES</summary>
 
 | Algorithm | Type | Action Space |
 |-----------|------|--------------|
@@ -218,7 +218,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 </details>
 
 <details>
-<summary><b>🟪 Off-Policy (Continuous)</b> — SAC · TD3 · DDPG · CrossQ · REDQ · TQC · D4PG · NAF · DrQ · CURL · DrQ-v2</summary>
+<summary><b>Off-Policy (Continuous)</b> — SAC · TD3 · DDPG · CrossQ · REDQ · TQC · D4PG · NAF · DrQ · CURL · DrQ-v2</summary>
 
 | Algorithm | Type | Action Space |
 |-----------|------|--------------|
@@ -237,7 +237,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 </details>
 
 <details>
-<summary><b>🟧 Value-Based (Discrete)</b> — DQN family · C51 · QR-DQN · IQN · FQF · Rainbow · R2D2 · Agent57 · SPR …</summary>
+<summary><b>Value-Based (Discrete)</b> — DQN family · C51 · QR-DQN · IQN · FQF · Rainbow · R2D2 · Agent57 · SPR …</summary>
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
@@ -262,7 +262,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 </details>
 
 <details>
-<summary><b>🟨 Offline RL</b> — BC · IQL · CQL · BCQ · BEAR · TD3+BC · AWR · AWAC · CRR · Cal-QL · EDAC · RLPD · XQL · ReBRAC · MARWIL</summary>
+<summary><b>Offline RL</b> — BC · IQL · CQL · BCQ · BEAR · TD3+BC · AWR · AWAC · CRR · Cal-QL · EDAC · RLPD · XQL · ReBRAC · MARWIL</summary>
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
@@ -285,7 +285,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 </details>
 
 <details>
-<summary><b>🟩 Model-Based & World Models</b> — PETS · MOPO · MBPO · Decision Transformer · Dreamer-style · MuZero-family …</summary>
+<summary><b>Model-Based & World Models</b> — PETS · MOPO · MBPO · Decision Transformer · Dreamer-style · MuZero-family …</summary>
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
@@ -304,7 +304,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 </details>
 
 <details>
-<summary><b>🟫 Goal-Conditioned & Special</b> — HER · PODreamer · EADream · MoW · JOWA · HorizonImagination</summary>
+<summary><b>Goal-Conditioned & Special</b> — HER · PODreamer · EADream · MoW · JOWA · HorizonImagination</summary>
 
 | Algorithm | Type | Notes |
 |-----------|------|-------|
@@ -317,7 +317,7 @@ AxiomRL exposes **86 registered training variants** across six categories. This 
 
 </details>
 
-## 🔁 Training Workflow
+## Training Workflow
 
 ```mermaid
 graph LR
@@ -335,7 +335,7 @@ graph LR
     J --> L[axiomrl resume]
 ```
 
-## ⚙ Configuration
+## Configuration
 
 AxiomRL uses declarative YAML for full reproducibility:
 
@@ -359,7 +359,7 @@ algo_kwargs:
 
 > Use `axiomrl config --config <path>` to preview the resolved config before training.
 
-## 🎯 Zoo · Presets & Benchmarks
+## Zoo · Presets & Benchmarks
 
 The Zoo layer provides curated presets and benchmark recipes:
 
@@ -370,7 +370,7 @@ axiomrl zoo --format report --runs-dir runs                          # report
 axiomrl zoo --format leaderboard --runs-dir runs --group-by preset   # leaderboard
 ```
 
-## 🔬 Hyperparameter Tuning
+## Hyperparameter Tuning
 
 ```bash
 axiomrl tune --config studies/ppo_cartpole_tune.yaml                 # launch study
@@ -378,7 +378,7 @@ axiomrl tune --resume-study runs/studies/ppo_cartpole_tune           # resume
 axiomrl tune-report --study-dir runs/studies/ppo_cartpole_tune       # report
 ```
 
-## 💡 Programmatic Examples
+## Programmatic Examples
 
 <details>
 <summary><b>Offline RL (IQL)</b></summary>
@@ -428,7 +428,7 @@ result = algo.learn()
 
 </details>
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 axiomrl/
@@ -450,7 +450,7 @@ axiomrl/
 └── pyproject.toml
 ```
 
-## 📖 Documentation
+## Documentation
 
 | Topic | Link |
 |---|---|
@@ -464,7 +464,7 @@ axiomrl/
 | Run artifacts | [`docs/run-artifacts.md`](docs/run-artifacts.md) |
 | FAQ | [`docs/faq.md`](docs/faq.md) |
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
 
@@ -477,7 +477,7 @@ make test-fast                 # unit tests
 make test-integration          # integration tests
 ```
 
-## 🗺 Roadmap
+## Roadmap
 
 - [x] Core algorithms (PPO, DQN, SAC, TD3, …)
 - [x] Offline RL stack (IQL, CQL, BC, BCQ, …)
@@ -494,7 +494,7 @@ make test-integration          # integration tests
 - [ ] Multi-agent RL
 - [ ] Pre-trained model hub
 
-## 🌐 Design Influences
+## Design Influences
 
 | Library | Influence |
 |---------|-----------|
@@ -503,13 +503,13 @@ make test-integration          # integration tests
 | [CleanRL](https://github.com/vwxyzjn/cleanrl) | Readable single-file references, reproducibility focus |
 | [Tianshou](https://github.com/thu-ml/tianshou) | Modular runtime, collector / trainer / buffer design |
 
-## 🔒 Semantic Versioning
+## Semantic Versioning
 
 AxiomRL follows [Semantic Versioning](https://semver.org/) for the stable core API. Breaking changes to `axiomrl.core`, the stable root exports, and `TrainConfig` contracts land only in major releases. See [`docs/compatibility.md`](docs/compatibility.md) for the full policy.
 
 Deprecated APIs first ship with warnings and stay available for at least one minor release before removal.
 
-## 📝 Citation
+## Citation
 
 If you use AxiomRL in your research, please cite:
 
@@ -522,7 +522,7 @@ If you use AxiomRL in your research, please cite:
 }
 ```
 
-## 📄 License
+## License
 
 [MIT](LICENSE) — Copyright © 2026 skygazer42
 
@@ -530,5 +530,5 @@ If you use AxiomRL in your research, please cite:
 
 <p align="center">
   <sub>Built with PyTorch · Gymnasium · TensorBoard</sub><br>
-  <sub>If you find AxiomRL useful, please consider giving it a ⭐ on <a href="https://github.com/skygazer42/axiomrl">GitHub</a>.</sub>
+  <sub>If you find AxiomRL useful, please consider starring it on <a href="https://github.com/skygazer42/axiomrl">GitHub</a>.</sub>
 </p>
